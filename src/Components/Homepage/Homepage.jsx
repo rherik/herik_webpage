@@ -5,6 +5,8 @@ import studioDalva from '../../assets/servicos/web_dalva.png'
 import viraLata from '../../assets/servicos/web_viralata.png'
 import favsApi from '../../assets/servicos/swaggerFlaskApi.png'
 import sambaApp from '../../assets/servicos/samba-app.png'
+import rotaLivre from '../../assets/servicos/rota-livre.png'
+import awsCertification from '../../assets/servicos/aws-certified-cloud-practitioner.png'
 import resume from '../../assets/resume.pdf'
 
 const career = [
@@ -12,49 +14,55 @@ const career = [
     period: 'ABR 2025 — ATUAL',
     role: 'Analista de Desenvolvimento Jr.',
     company: 'Digimap · imagens de satélite e mapeamentos',
-    detail: 'Na Digimap, desenvolvo soluções para apoiar operações técnicas e comerciais. Um dos destaques é um bot de licitações que integra dados de apis públicas e privadas, combina pré-filtros determinísticos de escopo com classificação por IA — atende, atende parcialmente ou não atende — e registra justificativas. O fluxo deduplica oportunidades, grava novos resultados no PostgreSQL e envia relatórios CSV por e-mail. A pipeline Jenkins tem agendamento semanal e executa testes automatizados antes do bot. Também contribuo para uma plataforma de gestão de haras e soluções web de geoprocessamento.',
-    tags: ['Python', 'IA aplicada', 'Consumo de APIs', 'PostgreSQL', 'Jenkins', 'Geoprocessamento'],
+    detail: 'Desenvolvo bots e soluções com IA para mapeamento. Bot de licitações processa APIs com filtros inteligentes, deduplica oportunidades e exporta CSV. Também atuo em gestão de haras e geoprocessamento.',
+    tags: ['Python', 'IA aplicada', 'APIs', 'PostgreSQL', 'Jenkins'],
   },
   {
     period: 'AGO 2022 — DEZ 2023',
     role: 'Desenvolvedor Web · estágio',
     company: 'CEDAE · Companhia Estadual de Águas e Esgotos',
-    detail: 'Manutenção de intranet em PHP 7 e documentação de código legado. Criação de automações para recebimento e envio de e-mails e web scraping com Python; apoio à manutenção de backend Java 7.',
-    tags: ['PHP 7', 'Python', 'Web scraping', 'Java 7'],
+    detail: 'Manutenção de intranet PHP 7 e API Flask. Web scraping e automações de e-mail em Python; apoio a backend Java.',
+    tags: ['PHP 7', 'Python', 'Web scraping', 'Java'],
   },
   {
     period: 'AGO 2018 — JUL 2019',
     role: 'Marketing digital',
     company: 'Honda Oriental 2004',
-    detail: 'Experiência inicial com comunicação digital, divulgação de veículos e organização de estoque em planilhas — uma base prática de atenção ao usuário, conteúdo e processos.',
-    tags: ['Comunicação', 'Conteúdo digital', 'Excel'],
+    detail: 'Comunicação digital e organização de estoque em planilhas. Base para atenção ao usuário e processos.',
+    tags: ['Comunicação', 'Conteúdo', 'Excel'],
   },
 ]
 
 const projects = [
   {
     number: '01', title: 'Studio Dalva Campos', category: 'FREELANCE · FRONT-END',
-    description: 'Site para um estúdio de estética e bem-estar. Interface responsiva construída com React e Tailwind CSS.',
+    description: 'Presença digital responsiva para um estúdio de estética, com navegação clara e foco na experiência pelo celular.',
     image: studioDalva, live: 'https://studiodalva.vercel.app/', repo: 'https://github.com/rherik/studiodalva',
     stack: ['React', 'Tailwind CSS', 'Vercel'],
   },
   {
-    number: '02', title: 'Adoção de vira-latas', category: 'PROJETO FULL-STACK',
-    description: 'Aplicação de adoção com Flask, PostgreSQL e armazenamento em AWS S3. Projeto que pretendo evoluir com front-end separado consumindo uma API.',
+    number: '02', title: 'Adoção de vira-latas', category: 'FULL-STACK · PLATAFORMA WEB',
+    description: 'Plataforma para divulgar animais e apoiar a adoção, com gestão de conteúdo, imagens e histórias.',
     image: viraLata, live: '', repo: 'https://github.com/rherik/adocao_flask',
-    stack: ['Flask', 'PostgreSQL', 'AWS S3'],
+    stack: ['FastAPI', 'SQLAlchemy', 'PostgreSQL', 'Supabase', 'AWS S3'],
   },
   {
     number: '03', title: 'API de álbuns musicais', category: 'BACK-END · API REST',
-    description: 'API para cadastro de álbuns, pensada para alimentar uma aplicação de favoritos. Inclui persistência relacional e armazenamento de arquivos.',
+    description: 'API para organizar um catálogo de álbuns, com persistência relacional e ambiente conteinerizado.',
     image: favsApi, live: '', repo: 'https://github.com/rherik/favs-api',
-    stack: ['Flask', 'PostgreSQL', 'Docker', 'AWS S3'],
+    stack: ['Python', 'Flask', 'PostgreSQL', 'Docker'],
   },
   {
-    number: '04', title: 'Samba App', category: 'PROJETO FRONT-END · GITHUB PAGES',
-    description: 'Jogo de trivia interativo sobre escolas de samba, desenvolvido com React e Vite. Projeto publicado no GitHub Pages.',
+    number: '04', title: 'Samba App', category: 'FRONT-END · GITHUB PAGES',
+    description: 'Quiz interativo sobre samba: responda às perguntas, acompanhe sua pontuação e jogue novamente.',
     image: sambaApp, imageTone: 'project-image--samba', live: 'https://rherik.github.io/samba-app/', repo: 'https://github.com/rherik/samba-app',
     stack: ['React', 'Vite', 'React Router', 'GitHub Pages'],
+  },
+  {
+    number: '05', title: 'Rota Livre', category: 'PLANEJAMENTO DE VIAGENS · IA',
+    description: 'Planejador rodoviário que combina roteamento, custos, clima e pesquisa de veículos com IA generativa.',
+    image: rotaLivre, imageTone: 'rotaLivre', live: 'https://planejador-viagens-psi.vercel.app/', repo: 'https://github.com/rherik/planejador_viagens',
+    stack: ['React', 'TypeScript', 'TanStack Router', 'Vite', 'Groq', 'Gemini', 'Vercel'],
   },
 ]
 
@@ -154,7 +162,19 @@ export default function Homepage() {
                 <div className="tag-list">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div>
               </div>
             ))}
-            <div className="education-line"><span>FORMAÇÃO & CERTIFICAÇÕES</span><p>Análise e Desenvolvimento de Sistemas · Estácio (2023)</p><p>AWS Certified Cloud Practitioner (2025) · REST APIs with Flask and Python · Data Analysis for Insights</p></div>
+            <div className="education-line">
+              <span>FORMAÇÃO & CERTIFICAÇÕES</span>
+              <p>Análise e Desenvolvimento de Sistemas · Estácio (2023)</p>
+              <p>REST APIs with Flask and Python · Data Analysis for Insights</p>
+              <a className="certification-card" href="https://www.credly.com/badges/c5f6ca9f-6d52-4d71-8f8f-3dd0f2968d75/linked_in_profile" target="_blank" rel="noreferrer" aria-label="Ver credencial AWS Certified Cloud Practitioner na Credly">
+                <img src={awsCertification} alt="AWS Certified Cloud Practitioner — Foundational" loading="lazy" />
+                <span className="certification-card__copy">
+                  <span className="certification-card__eyebrow">CERTIFICAÇÃO AWS</span>
+                  <strong>AWS Certified Cloud Practitioner</strong>
+                  <span className="certification-card__link">Ver credencial na Credly ↗</span>
+                </span>
+              </a>
+            </div>
           </div>
         </div>
       </section>
